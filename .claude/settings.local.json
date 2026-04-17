@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new:*)",
+      "Bash(dotnet sln:*)",
+      "Bash(dotnet add:*)",
+      "Bash(rm Domain.Layer/Class1.cs Application.Layer/Class1.cs Infrastructure.Layer/Class1.cs)",
+      "Bash(dotnet build:*)"
+    ]
+  }
+}
