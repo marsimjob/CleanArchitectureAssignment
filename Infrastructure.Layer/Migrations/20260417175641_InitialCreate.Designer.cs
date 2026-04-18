@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.Layer.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260417172541_InitialCreate")]
+    [Migration("20260417175641_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -25,7 +25,7 @@ namespace Infrastructure.Layer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Domain.Layer.Models.Datachip", b =>
+            modelBuilder.Entity("Domain.Layer.Models.DataComponent", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -49,11 +49,49 @@ namespace Infrastructure.Layer.Migrations
 
                     b.HasKey("Id");
 
+                    b.ToTable("DataComponents");
+                });
+
+            modelBuilder.Entity("Domain.Layer.Models.Datachip", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DataComponentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DataComponentId");
+
                     b.ToTable("Datachips");
                 });
 
             modelBuilder.Entity("Domain.Layer.Models.Datachip", b =>
                 {
+                    b.HasOne("Domain.Layer.Models.DataComponent", "DataComponent")
+                        .WithMany("Datachips")
+                        .HasForeignKey("DataComponentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.OwnsOne("Domain.Layer.ValueObjects.StorageCapacity", "StorageCapacity", b1 =>
                         {
                             b1.Property<int>("DatachipId")
@@ -75,8 +113,15 @@ namespace Infrastructure.Layer.Migrations
                                 .HasForeignKey("DatachipId");
                         });
 
+                    b.Navigation("DataComponent");
+
                     b.Navigation("StorageCapacity")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Layer.Models.DataComponent", b =>
+                {
+                    b.Navigation("Datachips");
                 });
 #pragma warning restore 612, 618
         }

@@ -21,7 +21,8 @@ namespace Application.Layer.DatachipCRUDs.Create
                 Description = request.Description,
                 StorageCapacity = new StorageCapacity(request.StorageAmount, request.StorageUnit),
                 CreatedAt = DateTime.UtcNow,
-                IsActive = true
+                IsActive = true,
+                DataComponentId = request.DataComponentId
             };
 
             await _datachipRepository.AddAsync(datachip);

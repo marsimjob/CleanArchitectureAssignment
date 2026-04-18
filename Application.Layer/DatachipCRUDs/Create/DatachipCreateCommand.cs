@@ -13,5 +13,6 @@ namespace Application.Layer.DatachipCRUDs.Create
         public string Description { get; set; } = string.Empty;
         public decimal StorageAmount { get; set; }
         public string StorageUnit { get; set; } = string.Empty;
+        public int DataComponentId { get; set; }
     }
 }

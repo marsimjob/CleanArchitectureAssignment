@@ -10,6 +10,7 @@ namespace Infrastructure.Layer
         }
 
         public DbSet<Datachip> Datachips { get; set; }
+        public DbSet<DataComponent> DataComponents { get; set; }
         // This method tells EF Core how to map our classes to database tables
         // It runs once when the app starts up
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -22,6 +23,11 @@ namespace Infrastructure.Layer
             {
                 sc.Property(s => s.Amount).HasPrecision(18, 2);
             });
+
+            // Configures the relationship between Datachip and DataComponent, avoid cascading deletes to prevent accidental data loss
+            modelBuilder.Entity<Datachip>().HasOne(d => d.DataComponent)
+            .WithMany(dc => dc.Datachips).HasForeignKey(d => d.DataComponentId)
+            .OnDelete(DeleteBehavior.Restrict);
 
             // Scans this project for any extra table configuration files and applies them
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
