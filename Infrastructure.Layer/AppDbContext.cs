@@ -1,4 +1,5 @@
 ﻿using Domain.Layer.Models;
+using Domain.Layer.Models.Domain.Layer.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Layer
@@ -11,6 +12,7 @@ namespace Infrastructure.Layer
 
         public DbSet<Datachip> Datachips { get; set; }
         public DbSet<DataComponent> DataComponents { get; set; }
+        public DbSet<User> Users { get; set; }
         // This method tells EF Core how to map our classes to database tables
         // It runs once when the app starts up
         protected override void OnModelCreating(ModelBuilder modelBuilder)

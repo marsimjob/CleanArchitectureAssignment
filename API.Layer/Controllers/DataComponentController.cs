@@ -4,6 +4,7 @@ using Application.Layer.DataComponentCRUDs.Commands.UpdateById;
 using Application.Layer.DataComponentCRUDs.Query.GetAll;
 using Application.Layer.DataComponentCRUDs.Query.GetById;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Layer.Controllers
@@ -33,6 +34,7 @@ namespace API.Layer.Controllers
             return Ok(result);
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult> CreateDataComponent([FromBody] DataComponentCreateCommand command)
         {
@@ -40,6 +42,7 @@ namespace API.Layer.Controllers
             return Ok();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPatch("{id}")]
         public async Task<ActionResult> UpdateDataComponentById(int id, [FromBody] DataComponentUpdateByIdCommand command)
         {
@@ -48,6 +51,7 @@ namespace API.Layer.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteDataComponentById(int id)
         {

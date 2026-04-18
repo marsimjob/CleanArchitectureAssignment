@@ -81,12 +81,37 @@ namespace Infrastructure.Layer.Migrations
                     b.ToTable("Datachips");
                 });
 
+            modelBuilder.Entity("Domain.Layer.Models.Domain.Layer.Models.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("Domain.Layer.Models.Datachip", b =>
                 {
                     b.HasOne("Domain.Layer.Models.DataComponent", "DataComponent")
                         .WithMany("Datachips")
                         .HasForeignKey("DataComponentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.OwnsOne("Domain.Layer.ValueObjects.StorageCapacity", "StorageCapacity", b1 =>
