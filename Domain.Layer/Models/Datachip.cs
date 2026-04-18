@@ -10,5 +10,9 @@ namespace Domain.Layer.Models
         public StorageCapacity StorageCapacity { get; set; }
         public DateTime CreatedAt { get; set; }
         public bool IsActive { get; set; }
+
+        // Foreign key to DataComponent
+        public int DataComponentId { get; set; }
+        public DataComponent DataComponent { get; set; }
     }
 }

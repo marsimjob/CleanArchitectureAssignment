@@ -15,6 +15,7 @@ namespace Application.Layer.DatachipCRUDs.Commands.UpdateById
            RuleFor(x => x.Description).NotEmpty().WithMessage("Description is required.");
            RuleFor(x => x.StorageAmount).GreaterThan(0).WithMessage("Storage amount must be greater than 0.");
            RuleFor(x => x.StorageUnit).NotEmpty().WithMessage("Storage unit is required (e.g. GB, MB, TB).");
+           RuleFor(x => x.DataComponentId).GreaterThan(0).WithMessage("DataComponentId is required.");
         }
     }
 }

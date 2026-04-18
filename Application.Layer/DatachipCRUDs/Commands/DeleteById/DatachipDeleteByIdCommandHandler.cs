@@ -26,6 +26,7 @@ namespace Application.Layer.DatachipCRUDs.Commands.DeleteById
             }
 
             datachip.IsActive = false; // soft deletion
+            await _datachipRepository.UpdateAsync(datachip);
 
             return Unit.Value;
         }

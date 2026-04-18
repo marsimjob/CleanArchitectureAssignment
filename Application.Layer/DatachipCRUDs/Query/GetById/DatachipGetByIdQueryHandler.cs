@@ -1,5 +1,6 @@
 ﻿using Application.Layer.DTOs;
 using Application.Layer.Interfaces;
+using AutoMapper;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -12,10 +13,12 @@ namespace Application.Layer.DatachipCRUDs.Query.GetById
     public class DatachipGetByIdQueryHandler : IRequestHandler<DatachipGetByIdQuery, DatachipDto>
     {
         private readonly IDatachipRepository _datachipRepository;
+        private readonly IMapper _mapper;
 
-        public DatachipGetByIdQueryHandler(IDatachipRepository datachipRepository)
+        public DatachipGetByIdQueryHandler(IDatachipRepository datachipRepository, IMapper mapper)
         {
             _datachipRepository = datachipRepository;
+                        _mapper = mapper;
         }
         public async Task<DatachipDto> Handle(DatachipGetByIdQuery request, CancellationToken cancellationToken)
         {
@@ -26,14 +29,7 @@ namespace Application.Layer.DatachipCRUDs.Query.GetById
                 throw new Exception($"Datachip with ID {request.id} not found.");
             }
 
-            var dto = new DatachipDto
-            {
-                Name = chip.Name,
-                Description = chip.Description,
-                StorageAmount = chip.StorageCapacity.Amount,
-                StorageUnit = chip.StorageCapacity.Unit,
-                CreatedAt = chip.CreatedAt
-            };
+            var dto = _mapper.Map<DatachipDto>(chip);
 
             return dto;
         }

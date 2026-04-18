@@ -1,16 +1,18 @@
 ﻿using MediatR;
 using Application.Layer.DTOs;
 using Application.Layer.Interfaces;
+using AutoMapper;
 
 namespace Application.Layer.DatachipCRUDs.Query.GetAll
 {
     public class DatachipGetAllQueryHandler : IRequestHandler<DatachipGetAllQuery, List<DatachipDto>>
     {
         private readonly IDatachipRepository _datachipRepository;
-
-        public DatachipGetAllQueryHandler(IDatachipRepository datachipRepository)
+        private  readonly IMapper _mapper;
+        public DatachipGetAllQueryHandler(IDatachipRepository datachipRepository, IMapper mapper)
         {
             _datachipRepository = datachipRepository;
+            _mapper = mapper;
         }
         public async Task<List<DatachipDto>> Handle(DatachipGetAllQuery request, CancellationToken cancellationToken)
         {
@@ -22,16 +24,7 @@ namespace Application.Layer.DatachipCRUDs.Query.GetAll
             }
 
             // Map the Datachip entities to DatachipDto, only including the necessary properties for the list view
-            var datachipDtos =
-                  datachips.Select(dc => 
-                  new DatachipDto
-                  {
-                      Name = dc.Name,
-                      Description = dc.Description,
-                      StorageAmount = dc.StorageCapacity.Amount,
-                      StorageUnit = dc.StorageCapacity.Unit,
-                      CreatedAt = dc.CreatedAt
-                  }).ToList();
+            var datachipDtos = _mapper.Map<List<DatachipDto>>(datachips);
 
             return datachipDtos;
         }
