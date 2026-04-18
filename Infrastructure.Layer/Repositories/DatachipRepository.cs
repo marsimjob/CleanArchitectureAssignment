@@ -2,7 +2,7 @@
 using Domain.Layer.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Layer
+namespace Infrastructure.Layer.Repositories
 {
     public class DatachipRepository : IDatachipRepository
     {

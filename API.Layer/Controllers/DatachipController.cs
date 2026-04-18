@@ -4,6 +4,7 @@ using Application.Layer.DatachipCRUDs.Create;
 using Application.Layer.DatachipCRUDs.Query.GetAll;
 using Application.Layer.DatachipCRUDs.Query.GetById;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Layer.Controllers
@@ -33,6 +34,7 @@ namespace API.Layer.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteDatachipById(int id)
         {
@@ -40,6 +42,7 @@ namespace API.Layer.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPatch("{id}")]
         public async Task<ActionResult> UpdateDatachipById(int id, [FromBody] DatachipUpdateByIdCommand command)
         {
@@ -48,6 +51,7 @@ namespace API.Layer.Controllers
             return NoContent();
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult> CreateDatachip([FromBody] DatachipCreateCommand command)
         {
