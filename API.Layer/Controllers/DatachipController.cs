@@ -1,6 +1,6 @@
 ﻿using Application.Layer.DatachipCRUDs.Commands;
+using Application.Layer.DatachipCRUDs.Commands.Create;
 using Application.Layer.DatachipCRUDs.Commands.DeleteById;
-using Application.Layer.DatachipCRUDs.Create;
 using Application.Layer.DatachipCRUDs.Query.GetAll;
 using Application.Layer.DatachipCRUDs.Query.GetById;
 using MediatR;
@@ -34,7 +34,7 @@ namespace API.Layer.Controllers
             return Ok(result);
         }
 
-        [Authorize(Roles = "Admin")]
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteDatachipById(int id)
         {

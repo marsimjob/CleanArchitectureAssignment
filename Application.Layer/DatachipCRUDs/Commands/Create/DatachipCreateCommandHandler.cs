@@ -3,7 +3,7 @@ using Domain.Layer.Models;
 using Domain.Layer.ValueObjects;
 using MediatR;
 
-namespace Application.Layer.DatachipCRUDs.Create
+namespace Application.Layer.DatachipCRUDs.Commands.Create
 {
     public class DatachipCreateCommandHandler : IRequestHandler<DatachipCreateCommand, Unit>
     {

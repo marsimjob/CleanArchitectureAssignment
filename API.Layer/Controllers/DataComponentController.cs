@@ -34,7 +34,7 @@ namespace API.Layer.Controllers
             return Ok(result);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult> CreateDataComponent([FromBody] DataComponentCreateCommand command)
         {

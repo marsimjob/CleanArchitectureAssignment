@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Application.Layer.DatachipCRUDs.Create
+namespace Application.Layer.DatachipCRUDs.Commands.Create
 {
     public class DatachipCreateCommandValidator : AbstractValidator<DatachipCreateCommand>
     {
